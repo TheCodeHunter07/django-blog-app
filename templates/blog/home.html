@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+    <h2>Welcome to My Django Blog!</h2>
+
+    <p>Explore our latest blog posts.</p>
+
+    {% for post in post_list %}
+
+        <h2>
+            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+        </h2>
+
+        <p>{{ post.content }}</p>
+
+        <p>Author: {{ post.author }}</p>
+
+    {% empty %}
+
+        <p>No blog posts available yet.</p>
+
+    {% endfor %}
+
+{% endblock %}
